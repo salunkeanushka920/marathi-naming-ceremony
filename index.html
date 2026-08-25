@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=no">
+  <meta name="description" content="आमच्या लाडक्या बाळाच्या नामकरण सोहळ्यास (बारसे) आपण सहकुटुंब सस्नेह निमंत्रित आहात.">
+
+  <!-- Devanagari & Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@300;400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Marathi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- ================================================================= -->
+  <!-- 1. LOADING SCREEN -->
+  <!-- ================================================================= -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-content">
+      <div class="ganesha-loader-icon">
+        <img src="./assets/ganesha.jpg" alt="श्री गणेश" class="ganesha-pulse">
+      </div>
+      <h2 class="loader-title">॥ श्री गणेशाय नमः ॥</h2>
+      <div class="loader-floral-spinner">
+        <span class="petal">🌸</span>
+        <span class="petal">✨</span>
+        <span class="petal">🌸</span>
+      </div>
+      <p class="loader-text">निमंत्रण लोड होत आहे...</p>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- 2. CINEMATIC ROYAL CURTAIN REVEAL COVER (शाही पडदा व सोन्याचा पाळणा) -->
+  <!-- ================================================================= -->
+  <div id="invitation-cover" class="invitation-cover-overlay">
+    <!-- Left & Right Royal Blue Fabrics with Shimmer & Gold Borders -->
+    <div class="curtain-panel left-curtain">
+      <div class="curtain-gold-border"></div>
+      <div class="curtain-fold"></div>
+      <div class="curtain-shimmer"></div>
+    </div>
+    <div class="curtain-panel right-curtain">
+      <div class="curtain-gold-border"></div>
+      <div class="curtain-fold"></div>
+      <div class="curtain-shimmer"></div>
+    </div>
+
+    <!-- Floating Sparkles & Petals Canvas -->
+    <canvas id="cover-petal-canvas"></canvas>
+
+    <!-- Golden Sparkle Burst Effect Container -->
+    <div id="sparkle-burst-container" class="sparkle-burst-container"></div>
+
+    <!-- Central Radial Golden Glow Halo behind Card -->
+    <div class="center-golden-halo"></div>
+
+    <!-- Center Royal Invitation Card -->
+    <div class="cover-card-container">
+      <div class="cover-card-inner">
+        <!-- Top Ganesha Emblem -->
+        <div class="cover-ganesha-wrapper cover-anim-1">
+          <img src="./assets/ganesha.jpg" alt="श्री गणेश" class="cover-ganesha-img">
+          <p class="cover-mantra">॥ श्री गणेशाय नमः ॥</p>
+        </div>
+
+        <div class="cover-divider-gold cover-anim-1"></div>
+
+        <!-- Royal Golden Cradle Illustration -->
+        <div class="golden-cradle-wrapper cover-anim-2">
+          <div class="cradle-swing-anim">
+            <img src="./assets/baby_crib.jpg" alt="सोन्याचा पाळणा" class="cover-cradle-img">
+          </div>
+          <div class="cradle-glow-halo"></div>
+        </div>
+
+        <!-- Invitation Titles -->
+        <div class="cover-anim-3">
+          <span class="cover-badge">सस्नेह निमंत्रण</span>
+          <h1 class="cover-main-title" id="cover-title">बारशाचे निमंत्रण</h1>
+          <p class="cover-subtitle">आमच्या लाडक्या बाळाच्या</p>
+          <h2 class="cover-event-heading">नामकरण सोहळ्यास...</h2>
+        </div>
+
+        <!-- Special Phrase Banner -->
+        <div class="cover-special-phrase cover-anim-4">
+          <span>✨ अव्युक्ताच्या लाडक्या भावाच्या बारशाला नक्की या! ✨</span>
+        </div>
+
+        <!-- Family Names & Invitation Request -->
+        <div class="cover-anim-4">
+          <p class="cover-family-name" id="cover-family-name">सौ. अश्लेषा संतोष सुर्वे व श्री. संतोष सुर्वे</p>
+          <p class="cover-invite-line">आपण सहकुटुंब उपस्थित राहून आमच्या आनंदात सहभागी व्हावे, ही नम्र विनंती.</p>
+        </div>
+
+        <!-- OPEN INVITATION BUTTON (Shiny Blue / Chrome Morphing CTA) -->
+        <div class="cover-anim-5">
+          <button id="btn-open-invitation" class="btn-open-envelope shiny-chrome-btn">
+            <span class="btn-shimmer-sweep"></span>
+            <span class="btn-icon">💌</span>
+            <span class="btn-text">निमंत्रण उघडा</span>
+            <span class="btn-sparkle">✨</span>
+          </button>
+          <p class="cover-audio-note"><i class="fa-solid fa-music"></i> निमंत्रण उघडताच प्रसन्न संगीत सुरू होईल</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- 3. MAIN WEBSITE APPLICATION & FLOATING NAV PILL -->
+  <!-- ================================================================= -->
+  <div id="main-invitation-app" class="main-app-hidden">
+
+    <!-- FLOATING BACKGROUND CANVAS FOR PETALS -->
+    <canvas id="main-petal-canvas"></canvas>
+
+
+    <!-- CUTE FLOATING INVITATION NAVIGATION CONTROL (Pill Navbar) -->
+    <nav class="floating-nav-container" id="floating-nav">
+      <div class="floating-nav-pill">
+        <div class="nav-pill-indicator" id="nav-indicator"></div>
+        <a href="#hero" class="nav-pill-item active" data-target="hero">
+          <span class="nav-pill-icon"><i class="fa-solid fa-house"></i></span>
+          <span class="nav-pill-text">मुखपृष्ठ</span>
+        </a>
+        <a href="#details" class="nav-pill-item" data-target="details">
+          <span class="nav-pill-icon"><i class="fa-solid fa-circle-info"></i></span>
+          <span class="nav-pill-text">सोहळ्याची माहिती</span>
+        </a>
+        <a href="#location" class="nav-pill-item" data-target="location">
+          <span class="nav-pill-icon"><i class="fa-solid fa-map-pin"></i></span>
+          <span class="nav-pill-text">आपले आगमन</span>
+        </a>
+        <a href="#family" class="nav-pill-item" data-target="family">
+          <span class="nav-pill-icon"><i class="fa-solid fa-heart"></i></span>
+          <span class="nav-pill-text">सस्नेह स्वागत</span>
+        </a>
+        <a href="#contact" class="nav-pill-item" data-target="contact">
+          <span class="nav-pill-icon"><i class="fa-solid fa-phone"></i></span>
+          <span class="nav-pill-text">संपर्क</span>
+        </a>
+        <a href="#countdown-section" class="nav-pill-item" data-target="countdown-section">
+          <span class="nav-pill-icon"><i class="fa-solid fa-hourglass-half"></i></span>
+          <span class="nav-pill-text">उरलेले दिवस</span>
+        </a>
+      </div>
+
+      <!-- Compact Floating Music Control -->
+      <button id="music-toggle-btn" class="music-toggle-pill" title="संगीत सुरू / बंद करा">
+        <i class="fa-solid fa-compact-disc fa-spin-pulse" id="music-icon"></i>
+      </button>
+    </nav>
+
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-overlay"></div>
+      <div class="container hero-container">
+        
+        <div class="hero-ganesha-header reveal-item reveal-up">
+          <img src="./assets/ganesha.jpg" alt="श्री गणेशाय नमः" class="hero-ganesha-img">
+          <p class="hero-mantra">॥ श्री गणेशाय नमः ॥</p>
+        </div>
+
+        <div class="hero-subheading-badge reveal-item reveal-up">
+          <span>आपणांस सस्नेह निमंत्रण</span>
+        </div>
+
+        <h1 class="hero-main-heading reveal-item reveal-up">
+          आमच्या लाडक्या बाळाच्या<br>
+          <span class="gradient-text-gold">नामकरण सोहळ्यास...</span>
+        </h1>
+
+        <!-- Clean & Emotional Invitation Message Box -->
+        <div class="hero-invitation-text-box reveal-item reveal-scale">
+          <div class="special-phrase-badge" id="hero-special-phrase">
+            ✨ अव्युक्ताच्या लाडक्या भावाच्या बारशाला नक्की या! ✨
+          </div>
+          <p id="hero-invitation-message">
+            आमच्या लाडक्या बाळाच्या नामकरण सोहळ्यास आपण सहकुटुंब उपस्थित राहून आमच्या आनंदात सहभागी व्हावे, ही नम्र विनंती.
+          </p>
+        </div>
+
+        <!-- Date Pill -->
+        <div class="hero-date-pill reveal-item reveal-up">
+          <i class="fa-solid fa-calendar-heart"></i>
+          <span id="hero-date-text">शुक्रवार | २८ ऑगस्ट २०२६</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 2. CEREMONY DETAILS SECTION (सोहळ्याची माहिती) -->
+    <section id="details" class="details-section">
+      <div class="container">
+        <div class="section-header reveal-item reveal-up">
+          <span class="section-subtitle">महत्त्वाची माहिती</span>
+          <h2 class="section-title">सोहळ्याची माहिती</h2>
+          <div class="title-divider"><span class="floral-center">🌸</span></div>
+        </div>
+
+        <div class="details-grid">
+          <!-- Day Card -->
+          <div class="detail-card reveal-item reveal-up">
+            <div class="detail-icon-wrap">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+            <div class="detail-content">
+              <h3>वार</h3>
+              <p id="detail-day">शुक्रवार</p>
+            </div>
+          </div>
+
+          <!-- Date Card -->
+          <div class="detail-card reveal-item reveal-up">
+            <div class="detail-icon-wrap">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <div class="detail-content">
+              <h3>दिनांक</h3>
+              <p id="detail-date">२८ ऑगस्ट २०२६</p>
+            </div>
+          </div>
+
+          <!-- Ceremony Time Card (संध्याकाळी ५ वाजल्यापासून) -->
+          <div class="detail-card span-2 reveal-item reveal-up">
+            <div class="detail-icon-wrap">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div class="detail-content">
+              <h3>वेळ</h3>
+              <p id="detail-time" class="highlight-text">संध्याकाळी ५ वाजल्यापासून</p>
+            </div>
+          </div>
+
+          <!-- Venue Card -->
+          <div class="detail-card span-2 reveal-item reveal-up">
+            <div class="detail-icon-wrap">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <div class="detail-content">
+              <h3>स्थळ</h3>
+              <p class="highlight-text" id="detail-venue">समाज मंदिर हॉल, जुहू कोळीवाडा</p>
+            </div>
+          </div>
+
+          <!-- Full Address Card -->
+          <div class="detail-card span-2 reveal-item reveal-up">
+            <div class="detail-icon-wrap">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="detail-content">
+              <h3>पत्ता</h3>
+              <p id="detail-address">होली क्रॉस हायस्कूल समोर, जुहू कोळीवाडा</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explanation Emotional Message Box -->
+        <div class="ceremony-info-box reveal-item reveal-scale">
+          <i class="fa-solid fa-quote-left quote-icon"></i>
+          <p id="ceremony-description-text">
+            आमच्या चिमुकल्याच्या आयुष्यातील एका सुंदर नव्या पर्वाची सुरुवात होत आहे. या आनंदाच्या क्षणी आपण उपस्थित राहून आपल्या शुभेच्छांचा आशीर्वाद द्यावा, हीच मनापासून इच्छा.
+          </p>
+          <i class="fa-solid fa-quote-right quote-icon end-quote"></i>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 3. LOCATION & MAPS SECTION (कसे पोहोचायचे / आपले आगमन येथे - Horizontal Reveal) -->
+    <section id="location" class="location-section">
+      <div class="container">
+        <div class="section-header reveal-item reveal-up">
+          <span class="section-subtitle">कसे पोहोचायचे?</span>
+          <h2 class="section-title">आपले आगमन येथे</h2>
+          <div class="title-divider"><span class="floral-center">🌸</span></div>
+        </div>
+
+        <div class="location-card reveal-item reveal-slide-left">
+          <div class="location-info-left">
+            <div class="venue-icon-pin">
+              <i class="fa-solid fa-location-dot fa-bounce"></i>
+            </div>
+            <h3 class="venue-name" id="loc-venue-name">समाज मंदिर हॉल</h3>
+            <p class="venue-address" id="loc-venue-address">
+              समाज मंदिर हॉल, जुहू कोळीवाडा, होली क्रॉस हायस्कूल समोर
+            </p>
+
+            <div class="location-action-bar">
+              <a href="https://maps.app.goo.gl/n1oTpSfjYtqoSqgf8?g_st=aw" target="_blank" rel="noopener noreferrer" id="btn-get-directions" class="btn-directions">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Maps मध्ये उघडा</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="location-map-right">
+            <div class="map-iframe-wrapper">
+              <iframe 
+                id="google-maps-iframe"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.218524602283!2d72.8258212!3d19.0940388!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9b68e555555%3A0x123456789abcdef!2sSamaj%20Mandir%20Hall%20Juhu%20Koliwada!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                width="100%" 
+                height="280" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="सोहळ्याचे ठिकाण Google Map">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 4. FAMILY / INVITERS SECTION (आपले सस्नेह स्वागत - Scale & Fade Reveal) -->
+    <section id="family" class="family-section">
+      <div class="container">
+        <div class="section-header reveal-item reveal-up">
+          <span class="section-subtitle">सस्नेह निमंत्रित</span>
+          <h2 class="section-title">आपले सस्नेह स्वागत</h2>
+          <div class="title-divider"><span class="floral-center">🌸</span></div>
+        </div>
+
+        <div class="family-card-container reveal-item reveal-scale">
+          <div class="family-parents-showcase">
+            <div class="parents-img-box">
+              <img src="./assets/parents.jpg" alt="पालक" class="family-parents-img">
+            </div>
+
+            <div class="parents-details">
+              <span class="family-badge">निमंत्रक पालक</span>
+              <h3 class="parents-names" id="family-parents-title">सौ. अश्लेषा संतोष सुर्वे<br>श्री. संतोष सुर्वे</h3>
+              <p class="family-welcome-msg" id="family-greeting">
+                आमच्या लाडक्या बाळाच्या नामकरण सोहळ्यास आपण सहकुटुंब उपस्थित राहून आमच्या आनंदात सहभागी व्हावे, ही नम्र विनंती.
+              </p>
+            </div>
+          </div>
+
+          <!-- Grandparents Section (पितृकुळ व मातृकुळ) -->
+          <div class="grandparents-box" id="grandparents-container">
+            <h4 class="grandparents-heading"><i class="fa-solid fa-hands-praying"></i> आजी आणि आजोबा <i class="fa-solid fa-hands-praying"></i></h4>
+            <div class="grandparents-grid">
+              <div class="grandparent-card">
+                <span class="gp-side">पितृकुळ</span>
+                <p id="gp-paternal">सौ. सुरेखा बालकृष्ण सुर्वे<br>श्री. बालकृष्ण सुर्वे</p>
+              </div>
+              <div class="grandparent-card">
+                <span class="gp-side">मातृकुळ</span>
+                <p id="gp-maternal">सौ. अनिता हांदे<br>श्री. आनंद हांदे</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 5. CONTACT SECTION (अधिक माहितीसाठी संपर्क - Staggered Reveal) -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-header reveal-item reveal-up">
+          <span class="section-subtitle">संपर्क क्रमांक</span>
+          <h2 class="section-title">अधिक माहितीसाठी संपर्क</h2>
+          <div class="title-divider"><span class="floral-center">🌸</span></div>
+        </div>
+
+        <div class="contacts-grid reveal-item reveal-up" id="contacts-grid">
+          <!-- Dynamically populated from config -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 6. DYNAMIC LIVE COUNTDOWN SECTION (Second-Last Section - Fade & Scale Reveal) -->
+    <section id="countdown-section" class="countdown-section">
+      <div class="container">
+        <div class="section-header reveal-item reveal-up">
+          <span class="section-subtitle">आनंदाचे क्षण अगदी जवळ</span>
+          <h2 class="section-title">सोहळ्याला आता उरले आहेत...</h2>
+          <div class="title-divider"><span class="floral-center">🌸</span></div>
+        </div>
+
+        <div class="countdown-grid reveal-item reveal-scale" id="countdown-grid">
+          <div class="countdown-card">
+            <span class="countdown-number" id="cd-days">००</span>
+            <span class="countdown-label">दिवस</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-number" id="cd-hours">००</span>
+            <span class="countdown-label">तास</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-number" id="cd-minutes">००</span>
+            <span class="countdown-label">मिनिटे</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-number" id="cd-seconds">००</span>
+            <span class="countdown-label">सेकंद</span>
+          </div>
+        </div>
+
+        <div id="countdown-event-day-msg" class="countdown-event-day-msg hidden">
+          🎉 आज आपल्या भेटीचा शुभ दिवस! सोहळ्यात आपले सहर्ष स्वागत आहे! 🎉
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 7. FINAL CLOSING FOOTER SECTION -->
+    <footer class="footer-section">
+      <div class="container">
+        <div class="footer-floral-top">
+          <img src="./assets/ganesha.jpg" alt="श्री गणेश" class="footer-ganesha">
+        </div>
+        <p class="footer-message" id="footer-closing-msg">
+          "आपल्या उपस्थितीने आमचा आनंद द्विगुणित होईल."
+        </p>
+        <p class="footer-signoff" id="footer-signoff">
+          सस्नेह शुभेच्छांसह
+        </p>
+        <p class="footer-family" id="footer-family-title">
+          सुर्वे परिवार
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+
+  <!-- SCRIPTS -->
+  <script src="./invitationConfig.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
